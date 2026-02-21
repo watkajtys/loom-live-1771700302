@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Retro Dashboard Canvas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "amber-primary": "#ffbf00",
+                        "amber-dim": "#b38600",
+                        "amber-dark": "#4d3900",
+                        "retro-black": "#0a0a0a",
+                        "retro-bg": "#111111",
+                        "retro-panel": "#1a1a1a",
+                    },
+                    fontFamily: {
+                        "mono": ["Share Tech Mono", "monospace"]
+                    },
+                    backgroundImage: {
+                        'crt-lines': "linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06))",
+                        'grid-pattern': "linear-gradient(#332200 1px, transparent 1px), linear-gradient(90deg, #332200 1px, transparent 1px)",
+                    },
+                    boxShadow: {
+                        'retro-bevel': 'inset 1px 1px 0px rgba(255, 255, 255, 0.1), inset -1px -1px 0px rgba(0, 0, 0, 0.5), 2px 2px 0px #000',
+                        'retro-pressed': 'inset 2px 2px 5px rgba(0,0,0,0.8), 1px 1px 0px rgba(255,255,255,0.05)',
+                        'amber-glow': '0 0 10px rgba(255, 191, 0, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #050505;
+            color: #ffbf00;
+        }.crt::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 100;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+        .crt::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: rgba(18, 16, 16, 0.1);
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+        @keyframes flicker {
+            0% { opacity: 0.02; }
+            5% { opacity: 0.05; }
+            10% { opacity: 0.02; }
+        }.pixel-line {
+            shape-rendering: crispedges;
+            stroke-dasharray: 4, 4;
+        }
+        .amber-text-glow {
+            text-shadow: 0 0 4px rgba(255, 191, 0, 0.7);
+        }.toggle-checkbox:checked {
+            right: 0;
+            border-color: #ffbf00;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #ffbf00;
+        }
+        .vu-meter-bar {
+            transition: height 0.1s ease-out;
+        }
+    </style>
+</head>
+<body class="h-screen w-full overflow-hidden relative select-none crt bg-retro-black">
+<div class="absolute inset-0 z-0 opacity-40 pointer-events-none" style="background-image: linear-gradient(#332200 1px, transparent 1px), linear-gradient(90deg, #332200 1px, transparent 1px); background-size: 40px 40px;"></div>
+<div class="absolute top-0 left-0 right-[320px] bottom-0 z-10 overflow-hidden bg-[#0a0a0a]">
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+<path class="pixel-line" d="M150,220 L150,380 L320,380" fill="none" stroke="#b38600" stroke-width="2"></path>
+<rect class="shadow-amber-glow" fill="#ffbf00" height="6" width="6">
+<animateMotion calcMode="linear" dur="2s" path="M150,220 L150,380 L320,380" repeatCount="indefinite"></animateMotion>
+</rect>
+<path class="pixel-line" d="M320,480 L320,550 L180,550" fill="none" opacity="0.6" stroke="#b38600" stroke-width="2"></path>
+<path class="pixel-line" d="M480,420 L550,420 L550,300" fill="none" stroke="#4d3900" stroke-width="2"></path>
+</svg>
+<div class="absolute top-[140px] left-[110px] w-24 h-auto bg-retro-panel border-2 border-amber-dim/50 shadow-retro-bevel flex flex-col items-center p-2 z-10">
+<div class="w-full flex justify-between items-center mb-2 border-b border-amber-dark pb-1">
+<span class="text-[10px] text-amber-primary tracking-widest uppercase">EMIT_01</span>
+<div class="w-2 h-2 bg-amber-primary rounded-sm animate-pulse"></div>
+</div>
+<div class="w-16 h-16 border border-amber-dim/30 bg-black flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-transparent via-amber-primary/20 to-transparent animate-spin" style="animation-duration: 4s;"></div>
+<span class="material-symbols-outlined text-amber-primary text-2xl relative z-10">all_inclusive</span>
+</div>
+<div class="mt-3 w-4 h-4 rounded-full border-2 border-amber-dim bg-black shadow-[inset_0_0_4px_rgba(0,0,0,1)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-amber-dark rounded-full"></div>
+</div>
+</div>
+<div class="absolute top-[320px] left-[320px] w-48 bg-retro-panel border-2 border-amber-dim shadow-retro-bevel p-1 z-20">
+<div class="bg-amber-dark/20 p-2 border border-amber-dim/20">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs font-bold text-amber-primary amber-text-glow">VCO MODULE</span>
+<div class="flex gap-1">
+<div class="w-1 h-3 bg-amber-primary opacity-20"></div>
+<div class="w-1 h-3 bg-amber-primary opacity-50"></div>
+<div class="w-1 h-3 bg-amber-primary"></div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-3">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 border-amber-dim bg-[#111] shadow-retro-bevel flex items-center justify-center relative transform rotate-45">
+<div class="absolute top-1 w-1 h-3 bg-amber-primary"></div>
+</div>
+<span class="text-[9px] mt-1 text-amber-dim">FREQ</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 border-amber-dim bg-[#111] shadow-retro-bevel flex items-center justify-center relative transform -rotate-12">
+<div class="absolute top-1 w-1 h-3 bg-amber-primary"></div>
+</div>
+<span class="text-[9px] mt-1 text-amber-dim">PWM</span>
+</div>
+<div class="flex flex-col items-center justify-center">
+<div class="w-8 h-12 bg-[#111] border border-amber-dim/50 shadow-inner flex flex-col p-1 gap-1">
+<div class="flex-1 bg-amber-primary/20 border border-amber-dim/20"></div>
+<div class="flex-1 bg-amber-primary border border-amber-primary shadow-[0_0_5px_#ffbf00]"></div>
+</div>
+<span class="text-[9px] mt-1 text-amber-dim">WAVE</span>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-amber-dim/30 pt-2 mt-1">
+<div class="flex flex-col items-center">
+<div class="w-4 h-4 rounded-full border-2 border-amber-dim bg-black shadow-[inset_0_0_4px_rgba(0,0,0,1)]"></div>
+<span class="text-[8px] text-amber-dim/70">CV IN</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-4 h-4 rounded-full border-2 border-amber-dim bg-black shadow-[inset_0_0_4px_rgba(0,0,0,1)] flex items-center justify-center">
+<div class="w-full h-full rounded-full border-2 border-amber-primary shadow-[0_0_5px_#ffbf00]"></div>
+</div>
+<span class="text-[8px] text-amber-dim/70">OUT</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-[520px] left-[80px] w-32 h-32 border border-amber-dim/40 bg-black/50 z-10 flex flex-col">
+<div class="h-5 bg-amber-dim/20 border-b border-amber-dim/40 flex items-center px-2 justify-between">
+<span class="text-[9px] text-amber-dim">CONTAINER_XY</span>
+<span class="material-symbols-outlined text-[10px] text-amber-dim">grid_4x4</span>
+</div>
+<div class="flex-1 relative">
+<div class="absolute w-2 h-2 bg-amber-primary shadow-[0_0_6px_#ffbf00] top-10 left-10"></div>
+<div class="absolute w-2 h-2 bg-amber-primary shadow-[0_0_6px_#ffbf00] bottom-4 right-8 opacity-70"></div>
+<div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#ffbf00 1px, transparent 1px), linear-gradient(90deg, #ffbf00 1px, transparent 1px); background-size: 16px 16px;"></div>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-[320px] h-full bg-retro-panel border-l-4 border-[#000] z-50 flex flex-col shadow-[-10px_0_20px_rgba(0,0,0,0.8)]">
+<div class="h-16 bg-[#222] border-b border-black flex items-center px-4 justify-between shadow-retro-bevel relative">
+<div class="absolute top-2 left-2 w-2 h-2 rounded-full bg-[#111] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.1)]"></div>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#111] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.1)]"></div>
+<div class="absolute bottom-2 left-2 w-2 h-2 rounded-full bg-[#111] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.1)]"></div>
+<div class="absolute bottom-2 right-2 w-2 h-2 rounded-full bg-[#111] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.1)]"></div>
+<div>
+<h1 class="text-xl text-amber-primary font-bold tracking-tighter amber-text-glow">SYNTH_OS</h1>
+<p class="text-[10px] text-amber-dim">V.3.0.1 // TERMINAL_ACTIVE</p>
+</div>
+<div class="w-8 h-8 border border-amber-dim flex items-center justify-center bg-black">
+<span class="material-symbols-outlined text-amber-primary animate-pulse">terminal</span>
+</div>
+</div>
+<div class="p-4 bg-[#151515] border-b-2 border-black">
+<h2 class="text-xs text-amber-dim mb-2 tracking-widest">MASTER OUTPUT</h2>
+<div class="flex gap-2 h-32 bg-black p-2 shadow-[inset_0_0_10px_rgba(0,0,0,1)] border border-amber-dark/50">
+<div class="flex-1 flex flex-col justify-end gap-[2px]">
+<div class="h-[2px] bg-red-900 w-full opacity-30"></div>
+<div class="h-[2px] bg-red-900 w-full opacity-30"></div>
+<div class="h-[2px] bg-amber-600 w-full opacity-30"></div>
+<div class="h-[2px] bg-amber-600 w-full opacity-30"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-dim w-full opacity-50"></div>
+<div class="h-[2px] bg-amber-dim w-full opacity-50"></div>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-[2px]">
+<div class="h-[2px] bg-red-900 w-full opacity-30"></div>
+<div class="h-[2px] bg-red-900 w-full opacity-30"></div>
+<div class="h-[2px] bg-amber-600 w-full opacity-30"></div>
+<div class="h-[2px] bg-amber-600 w-full opacity-30"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-primary w-full shadow-[0_0_4px_#ffbf00]"></div>
+<div class="h-[2px] bg-amber-dim w-full opacity-50"></div>
+<div class="h-[2px] bg-amber-dim w-full opacity-50"></div>
+<div class="h-[2px] bg-amber-dim w-full opacity-50"></div>
+<div class="h-[2px] bg-amber-dim w-full opacity-50"></div>
+</div>
+<div class="flex flex-col justify-between text-[8px] text-amber-dark font-bold pl-1">
+<span>+3</span>
+<span>0</span>
+<span>-6</span>
+<span>-20</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<div class="bg-[#1a1a1a] p-2 border border-amber-dark/30 shadow-retro-bevel">
+<h3 class="text-[10px] bg-amber-dark/20 text-amber-primary px-2 py-1 mb-2 border-l-2 border-amber-primary">GENERATORS</h3>
+<div class="grid grid-cols-2 gap-2">
+<button class="bg-[#111] border border-amber-dim/30 p-2 text-left hover:bg-amber-primary/10 hover:border-amber-primary transition-colors group">
+<span class="block text-xs font-bold text-amber-dim group-hover:text-amber-primary">OSC_SAW</span>
+<span class="text-[8px] text-gray-600 uppercase">Analog VCO</span>
+</button>
+<button class="bg-[#111] border border-amber-dim/30 p-2 text-left hover:bg-amber-primary/10 hover:border-amber-primary transition-colors group">
+<span class="block text-xs font-bold text-amber-dim group-hover:text-amber-primary">NOISE</span>
+<span class="text-[8px] text-gray-600 uppercase">White/Pink</span>
+</button>
+<button class="bg-[#111] border border-amber-dim/30 p-2 text-left hover:bg-amber-primary/10 hover:border-amber-primary transition-colors group">
+<span class="block text-xs font-bold text-amber-dim group-hover:text-amber-primary">LFO_TRI</span>
+<span class="text-[8px] text-gray-600 uppercase">Low Freq</span>
+</button>
+</div>
+</div>
+<div class="bg-[#1a1a1a] p-2 border border-amber-dark/30 shadow-retro-bevel">
+<h3 class="text-[10px] bg-amber-dark/20 text-amber-primary px-2 py-1 mb-2 border-l-2 border-amber-primary">PHYSICS</h3>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between bg-[#111] p-2 border border-amber-dim/30">
+<span class="text-xs text-amber-dim">GRAVITY</span>
+<div class="flex gap-1">
+<div class="w-3 h-3 rounded-full border border-amber-dim bg-black"></div>
+<div class="w-3 h-3 rounded-full border border-amber-dim bg-amber-primary shadow-[0_0_4px_#ffbf00]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-[#111] p-2 border border-amber-dim/30">
+<span class="text-xs text-amber-dim">COLLIDER</span>
+<div class="flex gap-1">
+<div class="w-3 h-3 rounded-full border border-amber-dim bg-black"></div>
+<div class="w-3 h-3 rounded-full border border-amber-dim bg-black"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 p-2 bg-black border border-amber-dark font-mono text-[9px] text-amber-primary/80 h-24 overflow-hidden relative">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZiZjAwIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20"></div>
+<p>&gt; INITIALIZING CORE...</p>
+<p>&gt; LOADING MODULES [OK]</p>
+<p>&gt; CHECKING PATCHES...</p>
+<p class="animate-pulse">&gt; WAITING FOR INPUT_</p>
+</div>
+</div>
+<div class="h-24 bg-[#1a1a1a] border-t-2 border-black p-3 flex items-center justify-between shadow-[0_-5px_10px_rgba(0,0,0,0.5)] z-20">
+<div class="flex flex-col items-center gap-1">
+<div class="relative w-8 h-12 bg-black rounded border border-amber-dim/50 p-1 cursor-pointer">
+<div class="w-full h-1/2 bg-[#333] border-b border-black"></div>
+<div class="absolute bottom-1 left-1 right-1 h-1/2 bg-amber-primary shadow-[0_0_8px_#ffbf00] border border-white/20"></div>
+</div>
+<span class="text-[9px] text-amber-dim font-bold">RUN</span>
+</div>
+<div class="bg-black border-2 border-amber-dim/50 px-3 py-1 text-center shadow-[inset_0_0_10px_rgba(0,0,0,1)]">
+<span class="text-2xl text-amber-primary font-mono tracking-widest amber-text-glow">128</span>
+<div class="text-[8px] text-amber-dark text-right">BPM</div>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full border-2 border-[#500] bg-[#200] flex items-center justify-center shadow-retro-bevel hover:bg-[#400] cursor-pointer transition-colors">
+<div class="w-3 h-3 bg-red-600 rounded-full shadow-[0_0_5px_red] opacity-50"></div>
+</div>
+<span class="text-[9px] text-[#844] font-bold">REC</span>
+</div>
+</div>
+</div>
+<div class="absolute top-4 left-4 z-50 flex gap-4">
+<button class="px-4 py-2 bg-retro-panel border border-amber-dim/50 text-amber-primary text-xs font-bold shadow-retro-bevel hover:bg-amber-primary hover:text-black transition-colors">
+        FILE
+    </button>
+<button class="px-4 py-2 bg-retro-panel border border-amber-dim/50 text-amber-primary text-xs font-bold shadow-retro-bevel hover:bg-amber-primary hover:text-black transition-colors">
+        EDIT
+    </button>
+<button class="px-4 py-2 bg-retro-panel border border-amber-dim/50 text-amber-primary text-xs font-bold shadow-retro-bevel hover:bg-amber-primary hover:text-black transition-colors">
+        VIEW
+    </button>
+</div>
+
+</body></html>
